@@ -18,12 +18,12 @@ export default function HomePage() {
     <>
       <JsonLd data={homeJsonLd()} />
       <Hero />
-      <About />
       {/* "Projetos" no menu leva ao início deste bloco, que começa pelos aplicativos */}
       <div id='projects-section'>
         <Apps />
         <Projects />
       </div>
+      <About />
       <ScrollToTopButton />
     </>
   )

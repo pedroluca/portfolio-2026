@@ -10,8 +10,7 @@ const sideLabelClassName = 'text-sm font-semibold tracking-wide text-zinc-500 up
 /*
  * O scroll nunca é interceptado: a seção é mais alta que a tela exatamente na distância que a linha precisa
  * andar, o palco fica preso com `sticky` e o quanto já rolou vira deslocamento horizontal.
- * A altura sai toda do CSS (cqw = largura do conteúdo), então não há salto de layout na hidratação nem
- * erro de posição em links como /#projects-section.
+ * A altura sai toda do CSS (cqw = largura do conteúdo), então não há salto de layout na hidratação.
  *
  * Fora da variante `pinned` (ver globals.css), vira uma lista com rolagem horizontal comum.
  */

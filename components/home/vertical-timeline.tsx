@@ -27,7 +27,10 @@ export function VerticalTimeline({ years }: { years: TimelineYear[] }) {
       // Altura zero: escondida no desktop
       if (height === 0) return
 
-      const filled = Math.min(height, Math.max(0, window.innerHeight * HEAD_POSITION - top))
+      // Perto do fim da página o ponto desce até a base da tela; sem isso, os últimos anos nunca acenderiam
+      const remainingScroll = document.documentElement.scrollHeight - window.innerHeight - window.scrollY
+      const head = Math.max(window.innerHeight * HEAD_POSITION, window.innerHeight - remainingScroll)
+      const filled = Math.min(height, Math.max(0, head - top))
       fill.style.scale = `1 ${filled / height}`
       setReachedCount([...list.querySelectorAll('li')].filter((year) => filled > year.offsetTop).length)
     }

@@ -1,30 +1,63 @@
-import { MoveRight } from 'lucide'
+import { ExternalLink, MoveRight } from 'lucide'
+import Image from 'next/image'
 import { Icon } from '@/components/icon'
 import { PageTitle } from '@/components/page-title'
-import { ProjectDialog } from '@/components/project-dialog'
-import { projects } from '@/data/projects'
+import { projects, type Project } from '@/data/projects'
 import { social } from '@/lib/site'
-import { ProjectDetails } from './project-details'
+import { TechnologyList } from './technology-list'
+
+function ProjectCard({ project, isFeatured }: { project: Project; isFeatured: boolean }) {
+  return (
+    <article
+      className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white transition-colors dark:border-zinc-800 dark:bg-zinc-900 ${isFeatured ? 'lg:flex-row' : ''} ${project.url ? 'hover:border-blue-500 dark:hover:border-blue-500' : ''}`}
+    >
+      <div
+        className={`shrink-0 overflow-hidden border-b border-zinc-200 dark:border-zinc-800 ${isFeatured ? 'aspect-2/1 lg:w-3/5 lg:border-r lg:border-b-0' : 'aspect-15/8'}`}
+      >
+        <Image
+          src={project.image}
+          alt={`Tela do projeto ${project.title}`}
+          sizes='(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw'
+          placeholder='blur'
+          className={`size-full object-cover object-top-left transition-transform duration-500 ${project.url ? 'group-hover:scale-105' : ''}`}
+        />
+      </div>
+
+      <div className={`flex flex-1 flex-col gap-3 p-5 ${isFeatured ? 'lg:justify-center' : ''}`}>
+        <h3 className='text-lg leading-snug font-semibold text-black dark:text-white'>
+          {project.url ? (
+            // O link se estica sobre o card inteiro, mas o nome dele continua sendo só o título
+            <a
+              href={project.url}
+              target='_blank'
+              rel='noopener noreferrer'
+              className='flex items-start justify-between gap-3 after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-blue-500'
+            >
+              {project.title}
+              <Icon icon={ExternalLink} size={18} className='mt-0.5 shrink-0 text-zinc-500 dark:text-zinc-400' />
+            </a>
+          ) : (
+            project.title
+          )}
+        </h3>
+        <p className='text-sm leading-relaxed text-zinc-600 dark:text-zinc-400'>{project.description}</p>
+        <div className={isFeatured ? 'mt-2' : 'mt-auto pt-2'}>
+          <TechnologyList technologies={project.technologies} />
+        </div>
+        {!project.url && <p className='text-xs text-zinc-500 dark:text-zinc-400'>Sistema interno, sem acesso público</p>}
+      </div>
+    </article>
+  )
+}
 
 export function Projects() {
   return (
-    <section className='relative mb-16 flex w-full flex-col gap-3 px-6 py-4 pt-24 text-justify lg:px-[20%]'>
+    <section className='flex w-full flex-col gap-3 px-6 py-4 pt-24 lg:px-[20%]'>
       <PageTitle as='h2'>Projetos</PageTitle>
-      <ul className='grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3'>
-        {projects.map((project) => (
-          <li key={project.title}>
-            <ProjectDialog
-              title={project.title}
-              className='h-full cursor-pointer overflow-hidden rounded-lg bg-white text-black shadow-[0_1px_4px_rgba(30,144,255,0.3)] transition-[box-shadow,scale] duration-300 ease-in-out hover:scale-105 hover:shadow-[0_0_8px_rgba(30,144,255,0.4),0_0_16px_rgba(30,144,255,0.2)] dark:bg-zinc-900 dark:text-white'
-              card={
-                <div className='p-4'>
-                  <h3 className='mb-2 text-left text-lg font-semibold'>{project.title}</h3>
-                  <p className='text-sm text-gray-600 dark:text-gray-400'>{project.description}</p>
-                </div>
-              }
-            >
-              <ProjectDetails project={project} />
-            </ProjectDialog>
+      <ul className='grid grid-cols-1 gap-6 sm:grid-cols-2'>
+        {projects.map((project, index) => (
+          <li key={project.title} className='sm:first:col-span-2'>
+            <ProjectCard project={project} isFeatured={index === 0} />
           </li>
         ))}
       </ul>
@@ -32,9 +65,9 @@ export function Projects() {
         href={social.github}
         target='_blank'
         rel='noreferrer'
-        className='mt-6 flex w-fit items-center gap-2 text-gray-600 transition-colors hover:text-black dark:text-gray-400 dark:hover:text-white'
+        className='mt-6 flex w-fit items-center gap-2 text-zinc-600 transition-colors hover:text-black dark:text-zinc-400 dark:hover:text-white'
       >
-        Veja mais projetos
+        Ver mais no GitHub
         <Icon icon={MoveRight} />
       </a>
     </section>

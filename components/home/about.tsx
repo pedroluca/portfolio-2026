@@ -7,7 +7,7 @@ import { CareerTimeline } from './career-timeline'
 
 export function About() {
   return (
-    <section id='about-section' className='flex w-full flex-col gap-3 px-6 py-4 pt-24 text-justify lg:px-[20%]'>
+    <section id='about-section' className='flex w-full flex-col gap-3 px-6 pt-24 pb-16 text-justify sm:pb-4 lg:px-[20%]'>
       <PageTitle as='h2'>Sobre mim</PageTitle>
       <div>
         <Image

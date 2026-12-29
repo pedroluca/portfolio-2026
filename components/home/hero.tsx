@@ -11,7 +11,7 @@ export function Hero() {
         <p className='text-xl text-zinc-500'>Tecnólogo em Análise e Desenvolvimento de Sistemas</p>
       </div>
       {/* Âncora comum: a rolagem suave vem do scroll-behavior do CSS, sem JS */}
-      <a href='#about-section' className='mt-8' aria-label='Ir para Sobre mim'>
+      <a href='#projects-section' className='mt-8' aria-label='Ir para os projetos'>
         <Icon icon={ChevronDown} className='size-10 animate-bounce text-black dark:text-white' />
       </a>
     </section>

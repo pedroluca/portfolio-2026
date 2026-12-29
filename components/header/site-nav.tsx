@@ -9,8 +9,8 @@ import logo from '@/assets/images/logo.svg'
 import { Icon } from '@/components/icon'
 
 const navItems = [
-  { label: 'Sobre', href: '/#about-section' },
   { label: 'Projetos', href: '/#projects-section' },
+  { label: 'Sobre', href: '/#about-section' },
   { label: 'Setup', href: '/setup' },
   { label: 'Links', href: '/links' },
 ]
