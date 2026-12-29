@@ -7,9 +7,6 @@ import { PageTitle } from '@/components/page-title'
 import { email, social } from '@/lib/site'
 import { CopyEmailButton } from './copy-email-button'
 
-// A mensagem já preenchida mostra que o contato veio do site
-const whatsappUrl = `${social.whatsapp}?text=${encodeURIComponent('Olá, Pedro! Vi seu portfólio e queria falar com você.')}`
-
 const profiles = [
   { label: 'LinkedIn', href: social.linkedin, icon: <Icon icon={Linkedin} size={20} /> },
   { label: 'GitHub', href: social.github, icon: <BrandIcon icon={siGithub} size={20} /> },
@@ -25,7 +22,7 @@ export function Contact() {
         </p>
 
         <div className='flex flex-wrap gap-3'>
-          <a href={whatsappUrl} target='_blank' rel='noopener noreferrer' className={primaryButtonClass}>
+          <a href={social.whatsapp} target='_blank' rel='noopener noreferrer' className={primaryButtonClass}>
             <BrandIcon icon={siWhatsapp} size={18} />
             Chamar no WhatsApp
           </a>

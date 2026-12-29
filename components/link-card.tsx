@@ -4,7 +4,7 @@ import { Icon } from '@/components/icon'
 import type { LinkIcon, SocialLink } from '@/data/links'
 
 function SocialIcon({ icon }: { icon: LinkIcon }) {
-  const className = 'size-12 shrink-0'
+  const className = 'size-10 shrink-0'
 
   switch (icon.type) {
     case 'brand':
@@ -12,26 +12,24 @@ function SocialIcon({ icon }: { icon: LinkIcon }) {
     case 'lucide':
       return <Icon icon={icon.icon} color={icon.color} className={className} />
     case 'image':
-      return <Image src={icon.image} alt='' width={48} placeholder='blur' className={`${className} rounded-xl object-cover`} />
+      return <Image src={icon.image} alt='' width={40} placeholder='blur' className={`${className} rounded-xl object-cover`} />
   }
 }
 
-export function LinkCard({ label, user, url, icon }: SocialLink) {
+export function LinkCard({ label, description, url, icon }: SocialLink) {
   const isWebLink = url.startsWith('http')
 
   return (
     <a
       href={url}
       {...(isWebLink && { target: '_blank', rel: 'noopener noreferrer' })}
-      className='flex flex-row items-center justify-between rounded-3xl border border-gray-200 px-2.5 py-3 text-black shadow-md transition-all duration-300 hover:bg-zinc-100 hover:shadow-lg dark:text-white dark:hover:bg-zinc-900'
+      className='flex h-full items-center gap-4 rounded-2xl border border-zinc-200 bg-white p-4 text-black transition-colors hover:border-blue-500 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:hover:border-blue-500'
     >
       <SocialIcon icon={icon} />
-      <div className='flex flex-col sm:mt-0 sm:ml-4 sm:items-center sm:text-right'>
-        <h2 className='w-full text-xl font-semibold'>{label}</h2>
-        <p className='hidden w-full text-sm text-gray-600 sm:block dark:text-gray-400'>{user}</p>
+      <div className='min-w-0'>
+        <h3 className='text-lg leading-snug font-semibold'>{label}</h3>
+        <p className='text-sm wrap-anywhere text-zinc-600 dark:text-zinc-400'>{description}</p>
       </div>
-      {/* Espaço do mesmo tamanho do ícone para centralizar o texto no mobile */}
-      <span aria-hidden='true' className='size-12 shrink-0 sm:hidden' />
     </a>
   )
 }
