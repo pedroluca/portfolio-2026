@@ -1,6 +1,7 @@
 import { JsonLd } from '@/components/json-ld'
 import { About } from '@/components/home/about'
 import { Apps } from '@/components/home/apps'
+import { Contact } from '@/components/home/contact'
 import { Hero } from '@/components/home/hero'
 import { Projects } from '@/components/home/projects'
 import { ScrollToTopButton } from '@/components/scroll-to-top'
@@ -24,6 +25,7 @@ export default function HomePage() {
         <Projects />
       </div>
       <About />
+      <Contact />
       <ScrollToTopButton />
     </>
   )

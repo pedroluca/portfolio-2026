@@ -10,6 +10,8 @@ export const site = {
   birthDate: { year: 2003, month: 0, day: 28 },
 }
 
+export const email = 'pedrolucadev@outlook.com'
+
 export const social = {
   linkedin: 'https://linkedin.com/in/pedrolucaofc',
   github: 'https://github.com/pedroluca',
@@ -17,7 +19,7 @@ export const social = {
   threads: 'https://www.threads.net/@pedroluca.p',
   youtube: 'https://youtube.com/channel/@pedrolucaofc',
   duolingo: 'https://www.duolingo.com/profile/pedroluca.p',
-  email: 'mailto:pedrolucadev@outlook.com',
+  email: `mailto:${email}`,
 }
 
 export function getAge({ year, month, day }: typeof site.birthDate, today = new Date()) {

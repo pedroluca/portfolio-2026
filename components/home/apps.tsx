@@ -1,6 +1,7 @@
 import { ExternalLink } from 'lucide'
 import Image from 'next/image'
 import type { CSSProperties } from 'react'
+import { primaryButtonClass } from '@/components/button-class'
 import { Icon } from '@/components/icon'
 import { PageTitle } from '@/components/page-title'
 import { apps, type App } from '@/data/projects'
@@ -23,7 +24,7 @@ function AppCard({ app }: { app: App }) {
           href={app.url}
           target='_blank'
           rel='noopener noreferrer'
-          className='flex items-center gap-2 rounded-lg bg-zinc-900 px-5 py-3 font-medium text-white transition-colors hover:bg-zinc-700 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-300'
+          className={primaryButtonClass}
         >
           Conhecer o {app.title}
           <Icon icon={ExternalLink} size={18} />
