@@ -3,6 +3,13 @@
 /* Tema por classe: o script inline do layout coloca ou tira `.dark` do <html> antes do primeiro paint */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Linha do tempo presa à tela: só onde ela cabe inteira, com JS e sem pedido de menos movimento */
+@custom-variant pinned {
+  @media screen and (width >= 40rem) and (height >= 40rem) and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    @slot;
+  }
+}
+
 @theme {
   --animate-slide-up: slide-up 0.3s ease-out;
 }
@@ -90,4 +97,17 @@ html:has(dialog[open]) {
 
 .project-dialog::-webkit-scrollbar-thumb:hover {
   background: var(--color-blue-700);
+}
+
+/* Esmaece os lados por onde ainda há linha do tempo escondida; nas pontas, o lado correspondente fica nítido */
+.timeline-viewport {
+  @variant pinned {
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black min(var(--shift), 3rem),
+      black calc(100% - min(var(--travel) - var(--shift), 3rem)),
+      transparent
+    );
+  }
 }
