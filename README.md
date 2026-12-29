@@ -4,7 +4,7 @@ Portfólio do Pedro Luca Prates em Next.js 16 (App Router), React 19, Tailwind C
 
 ```bash
 pnpm dev     # desenvolvimento
-pnpm build   # build de produção: pré-renderiza as páginas e gera as imagens OG
+pnpm build   # build de produção em out/: pré-renderiza as páginas, gera as imagens OG e ajusta os nomes do prefetch
 pnpm start   # serve o build
 pnpm lint
 ```
