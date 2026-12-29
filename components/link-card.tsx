@@ -28,7 +28,7 @@ export function LinkCard({ label, user, url, icon }: SocialLink) {
       <SocialIcon icon={icon} />
       <div className='flex flex-col sm:mt-0 sm:ml-4 sm:items-center sm:text-right'>
         <h2 className='w-full text-xl font-semibold'>{label}</h2>
-        <p className='hidden w-full text-sm text-gray-600 sm:block'>{user}</p>
+        <p className='hidden w-full text-sm text-gray-600 sm:block dark:text-gray-400'>{user}</p>
       </div>
       {/* Espaço do mesmo tamanho do ícone para centralizar o texto no mobile */}
       <span aria-hidden='true' className='size-12 shrink-0 sm:hidden' />

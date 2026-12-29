@@ -7,8 +7,8 @@ import { TimelineEntry, TimelineTitle, YearBadge, type TimelineYear } from './ti
 const HEAD_POSITION = 0.7
 
 const legend = [
-  { label: 'Profissional', dotClassName: 'bg-blue-400' },
-  { label: 'Acadêmica', dotClassName: 'bg-violet-400' },
+  { label: 'Profissional', dotClassName: 'bg-blue-700 dark:bg-blue-400' },
+  { label: 'Acadêmica', dotClassName: 'bg-violet-700 dark:bg-violet-400' },
 ]
 
 // Versão do celular: a página rola normalmente e só o preenchimento da linha acompanha o scroll

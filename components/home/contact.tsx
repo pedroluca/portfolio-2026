@@ -1,11 +1,14 @@
 import { Mail } from 'lucide'
-import { siGithub } from 'simple-icons'
+import { siGithub, siWhatsapp } from 'simple-icons'
 import { BrandIcon } from '@/components/brand-icon'
-import { primaryButtonClass } from '@/components/button-class'
+import { primaryButtonClass, secondaryButtonClass } from '@/components/button-class'
 import { Icon, Linkedin } from '@/components/icon'
 import { PageTitle } from '@/components/page-title'
 import { email, social } from '@/lib/site'
 import { CopyEmailButton } from './copy-email-button'
+
+// A mensagem já preenchida mostra que o contato veio do site
+const whatsappUrl = `${social.whatsapp}?text=${encodeURIComponent('Olá, Pedro! Vi seu portfólio e queria falar com você.')}`
 
 const profiles = [
   { label: 'LinkedIn', href: social.linkedin, icon: <Icon icon={Linkedin} size={20} /> },
@@ -20,13 +23,20 @@ export function Contact() {
         <p className='max-w-xl text-2xl leading-snug font-semibold text-balance text-black lg:text-3xl dark:text-white'>
           Tem um projeto, uma ideia ou uma dúvida? Me manda uma mensagem.
         </p>
-        <p className='text-lg break-all text-zinc-700 dark:text-zinc-300'>{email}</p>
 
         <div className='flex flex-wrap gap-3'>
-          <a href={social.email} className={primaryButtonClass}>
+          <a href={whatsappUrl} target='_blank' rel='noopener noreferrer' className={primaryButtonClass}>
+            <BrandIcon icon={siWhatsapp} size={18} />
+            Chamar no WhatsApp
+          </a>
+          <a href={social.email} className={secondaryButtonClass}>
             <Icon icon={Mail} size={18} />
             Enviar e-mail
           </a>
+        </div>
+
+        <div className='flex flex-wrap items-center gap-x-2 gap-y-1'>
+          <p className='text-lg break-all text-zinc-700 dark:text-zinc-300'>{email}</p>
           <CopyEmailButton email={email} />
         </div>
 

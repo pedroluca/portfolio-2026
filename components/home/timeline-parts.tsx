@@ -27,8 +27,8 @@ export function TimelineEntry({ item }: { item: TimelineItem }) {
   return (
     <div>
       <h4 className='text-base leading-snug font-semibold text-black dark:text-white'>{item.title}</h4>
-      <p className={`text-xs ${item.side === 'professional' ? 'text-blue-400' : 'text-violet-400'}`}>{item.place}</p>
-      <p className='mt-0.5 text-xs text-zinc-400 dark:text-zinc-500'>{formatPeriod(item)}</p>
+      <p className={`text-xs ${item.side === 'professional' ? 'text-blue-700 dark:text-blue-400' : 'text-violet-700 dark:text-violet-400'}`}>{item.place}</p>
+      <p className='mt-0.5 text-xs text-zinc-600 dark:text-zinc-400'>{formatPeriod(item)}</p>
     </div>
   )
 }

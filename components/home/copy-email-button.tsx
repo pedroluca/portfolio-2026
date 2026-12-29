@@ -2,7 +2,6 @@
 
 import { Check, Copy } from 'lucide'
 import { useEffect, useState } from 'react'
-import { secondaryButtonClass } from '@/components/button-class'
 import { Icon } from '@/components/icon'
 
 const FEEDBACK_MS = 2000
@@ -26,8 +25,12 @@ export function CopyEmailButton({ email }: { email: string }) {
   }
 
   return (
-    <button type='button' onClick={copyEmail} className={secondaryButtonClass}>
-      <Icon icon={isCopied ? Check : Copy} size={18} />
+    <button
+      type='button'
+      onClick={copyEmail}
+      className='flex items-center gap-2 rounded-md px-3 py-2 max-sm:-ml-3 text-sm font-medium text-zinc-700 transition-colors hover:bg-black/5 hover:text-black dark:text-zinc-300 dark:hover:bg-white/10 dark:hover:text-white'
+    >
+      <Icon icon={isCopied ? Check : Copy} size={16} />
       <span aria-live='polite'>{isCopied ? 'E-mail copiado' : 'Copiar e-mail'}</span>
     </button>
   )

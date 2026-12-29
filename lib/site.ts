@@ -20,6 +20,7 @@ export const social = {
   youtube: 'https://youtube.com/channel/@pedrolucaofc',
   duolingo: 'https://www.duolingo.com/profile/pedroluca.p',
   email: `mailto:${email}`,
+  whatsapp: 'https://wa.me/5577936181281',
 }
 
 export function getAge({ year, month, day }: typeof site.birthDate, today = new Date()) {
