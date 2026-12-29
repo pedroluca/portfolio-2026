@@ -1,33 +1,9 @@
 'use client'
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
-import type { TimelineItem } from '@/data/career'
-
-export interface TimelineYear {
-  year: number
-  professional: TimelineItem[]
-  academic: TimelineItem[]
-}
+import { TimelineEntry, TimelineTitle, YearBadge, type TimelineYear } from './timeline-parts'
 
 const COLUMN_WIDTH_REM = 20
-
-const MONTHS = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez']
-
-function formatPeriod({ start, end, isEvent }: TimelineItem) {
-  const startLabel = `${MONTHS[start[1]]}. ${start[0]}`
-  if (end) return `${startLabel} — ${MONTHS[end[1]]}. ${end[0]}`
-  return isEvent ? startLabel : `${startLabel} — Presente`
-}
-
-function TimelineEntry({ item }: { item: TimelineItem }) {
-  return (
-    <div>
-      <h4 className='text-base leading-snug font-semibold text-black dark:text-white'>{item.title}</h4>
-      <p className={`text-xs ${item.side === 'professional' ? 'text-blue-400' : 'text-violet-400'}`}>{item.place}</p>
-      <p className='mt-0.5 text-xs text-zinc-400 dark:text-zinc-500'>{formatPeriod(item)}</p>
-    </div>
-  )
-}
 
 const sideLabelClassName = 'text-sm font-semibold tracking-wide text-zinc-500 uppercase dark:text-zinc-400'
 
@@ -83,9 +59,7 @@ export function HorizontalTimeline({ years }: { years: TimelineYear[] }) {
           ref={stageRef}
           className='flex flex-col justify-center gap-5 pinned:sticky pinned:top-16 pinned:h-[calc(100svh-4rem)]'
         >
-          <h3 className='text-center text-lg font-semibold tracking-wide text-zinc-500 uppercase dark:text-zinc-400'>
-            Experiência
-          </h3>
+          <TimelineTitle />
 
           <span className={sideLabelClassName}>Profissional</span>
 
@@ -94,16 +68,18 @@ export function HorizontalTimeline({ years }: { years: TimelineYear[] }) {
               style={{ gridTemplateColumns: `repeat(${years.length}, ${COLUMN_WIDTH_REM}rem)` }}
               className='grid w-(--track) grid-rows-[auto_auto_auto] pinned:translate-x-[calc(var(--shift)*-1)] pinned:will-change-transform'
             >
-              {years.map(({ year, professional, academic }, index) => {
+              {years.map(({ year, items }, index) => {
                 const isReached = index < reachedCount
                 const entriesClassName = `flex flex-col gap-3 pr-8 transition-opacity duration-500 ${isReached ? '' : 'pinned:opacity-30'}`
 
                 return (
                   <li key={year} className='row-span-3 grid grid-rows-subgrid'>
                     <div className={`${entriesClassName} justify-end pb-5`}>
-                      {professional.map((item) => (
-                        <TimelineEntry key={item.id} item={item} />
-                      ))}
+                      {items
+                        .filter((item) => item.side === 'professional')
+                        .map((item) => (
+                          <TimelineEntry key={item.id} item={item} />
+                        ))}
                     </div>
 
                     <div className='relative flex items-center py-1'>
@@ -113,17 +89,18 @@ export function HorizontalTimeline({ years }: { years: TimelineYear[] }) {
                         style={{ scale: `clamp(0, var(--progress, 0) * ${years.length} - ${index}, 1) 1` }}
                         className='absolute inset-x-0 hidden h-0.5 origin-left bg-blue-500 pinned:block'
                       />
-                      <div
-                        className={`relative rounded-full bg-white px-3 py-1 text-sm font-semibold text-zinc-600 shadow-xs ring-1 ring-zinc-200 ring-inset transition-colors duration-500 dark:bg-zinc-800 dark:text-zinc-200 dark:shadow-none dark:ring-zinc-700 ${isReached ? 'pinned:bg-blue-600 pinned:text-white pinned:ring-blue-600' : ''}`}
-                      >
-                        {year}
-                      </div>
+                      <YearBadge
+                        year={year}
+                        className={isReached ? 'pinned:bg-blue-600 pinned:text-white pinned:ring-blue-600' : ''}
+                      />
                     </div>
 
                     <div className={`${entriesClassName} pt-5`}>
-                      {academic.map((item) => (
-                        <TimelineEntry key={item.id} item={item} />
-                      ))}
+                      {items
+                        .filter((item) => item.side === 'academic')
+                        .map((item) => (
+                          <TimelineEntry key={item.id} item={item} />
+                        ))}
                     </div>
                   </li>
                 )
