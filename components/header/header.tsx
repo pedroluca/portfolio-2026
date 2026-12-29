@@ -10,12 +10,13 @@ import { ThemeToggle } from './theme-toggle'
 export function Header({ locale }: { locale: Locale }) {
   const { header, nav } = getDictionary(locale)
 
+  // Com a barra no final, como no endereço: é por essa comparação que o menu destaca a página atual
   const navItems = [
     { label: nav.projects, href: localizePath('/#projects-section', locale) },
     { label: nav.about, href: localizePath('/#about-section', locale) },
     { label: nav.contact, href: localizePath('/#contact-section', locale) },
-    { label: nav.setup, href: localizePath('/setup', locale) },
-    { label: nav.links, href: localizePath('/links', locale) },
+    { label: nav.setup, href: localizePath('/setup/', locale) },
+    { label: nav.links, href: localizePath('/links/', locale) },
   ]
 
   return (
