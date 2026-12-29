@@ -34,8 +34,12 @@ import theNews from '@/assets/images/setup/the_news.webp'
 
 export interface SetupItem {
   name: string
+  // Tipo do item, autor do livro ou assunto da newsletter
   category: string
-  url: string
+  // Por que uso, em uma frase curta
+  note?: string
+  // Sem `url` o card fica só como informação, para quando a loja sai do ar
+  url?: string
   image: StaticImageData
   roundImage?: boolean
   // Logos pretos somem no tema escuro e logos brancos no claro
@@ -45,6 +49,8 @@ export interface SetupItem {
 export interface SetupSection {
   id: string
   title: string
+  // Linha com ícone pequeno no lugar do card com foto grande
+  compact?: boolean
   items: SetupItem[]
 }
 
@@ -52,28 +58,29 @@ export interface SetupSection {
 export const setupSections: SetupSection[] = [
   {
     id: 'workstation-section',
-    title: 'Workstation',
+    title: 'Equipamentos',
     items: [
-      { image: laptop, name: 'Samsung Galaxy Book3 360 13.3"', category: 'Laptop', url: 'https://www.amazon.com.br/dp/B0C5RY1WG9?psc=1&ref=ppx_yo2ov_dt_b_product_details' },
+      { image: laptop, name: 'Samsung Galaxy Book3 360 13.3"', category: 'Laptop', url: 'https://www.amazon.com.br/dp/B0C5RY1WG9' },
       { image: monitor, name: 'LG Ultrawide 25UM58G-P 25"', category: 'Monitor', url: 'https://www.lg.com/br/monitores/monitores-ultrawide/25um58g-p/' },
-      { image: monitor2, name: 'Samsung S3 24"', category: 'Monitor', url: 'https://www.mercadolivre.com.br/monitor-gamer-samsung-24-fhd100-hz-hdmi-vgapreto-s3/p/MLB46560669#polycard_client=recommendations_cart_list_history&reco_backend=user_navigation_cart&reco_client=cart_list_history&reco_item_pos=2&reco_backend_type=function&reco_id=f7137fde-c7aa-4626-9bf9-6642a0a9be2d&wid=MLB5398777122&sid=recos' },
+      { image: monitor2, name: 'Samsung S3 24"', category: 'Monitor', url: 'https://www.mercadolivre.com.br/monitor-gamer-samsung-24-fhd100-hz-hdmi-vgapreto-s3/p/MLB46560669' },
       // { image: monitor2, name: 'Samsung S3 24"', category: 'Monitor', url: 'https://www.artsolutioninformatica.com.br/monitor-lg-flatron-e1941c-185-polegadas' },
-      { image: earpods, name: 'QCY HT08 Pro', category: 'Earpods', url: 'https://www.amazon.com.br/dp/B0D4QRHDZ9?ref=ppx_yo2ov_dt_b_fed_asin_title&th=1' },
-      { image: headphone, name: 'QCY H3', category: 'Headphone', url: 'https://www.amazon.com.br/QCY-ANC-Cancelamento-Certifica%C3%A7%C3%A3o-Multipontos/dp/B0CFFD7K4F/ref=sr_1_2?__mk_pt_BR=%C3%85M%C3%85%C5%BD%C3%95%C3%91&sr=8-2' },
+      { image: earpods, name: 'QCY HT08 Pro', category: 'Earpods', url: 'https://www.amazon.com.br/dp/B0D4QRHDZ9' },
+      { image: headphone, name: 'QCY H3', category: 'Headphone', url: 'https://www.amazon.com.br/dp/B0CFFD7K4F' },
       // { image: headset, name: 'Razer Kraken Lite', category: 'Headset', url: 'https://www.amazon.com.br/gp/product/B07XC936P8/ref=ppx_yo_dt_b_asin_title_o01_s00?ie=UTF8&psc=1' },
       { image: mouse, name: 'App-Tech MWR560', category: 'Mouse', url: 'https://www.kalunga.com.br/prod/mouse-sem-fio-ergonomico-recarregavel-1600dpi-preto-mwr560-app-tech-cx-1-un/436344' },
-      { image: mousepad, name: 'Eddias Deskpad Office', category: 'Mousepad', url: 'https://www.eddias.com.br/products/mousepad-deskpad-office?variant=44281336103229' },
-      { image: smartphone2, name: 'Samsung Galaxy S25 5G', category: 'Smartphone', url: 'https://www.mercadolivre.com.br/samsung-galaxy-s25-5g-256gb-12gb-camera-tripla-azul-marinho/p/MLB45502223?pdp_filters=item_id:MLB4646112803' },
+      { image: mousepad, name: 'Eddias Deskpad Office', category: 'Mousepad' },
+      { image: smartphone2, name: 'Samsung Galaxy S25 5G', category: 'Smartphone', url: 'https://www.mercadolivre.com.br/samsung-galaxy-s25-5g-256gb-12gb-camera-tripla-azul-marinho/p/MLB45502223' },
       // { image: smartphone, name: 'Redmi Note 11 Pro', category: 'Smartphone', url: 'https://www.mi.com/br/product/redmi-note-11-pro/' },
-      { image: smartwatch, name: 'Samsung Galaxy Fit3', category: 'Smartband', url: 'https://www.mercadolivre.com.br/samsung-smartwatch-galaxy-fit3-grafite/p/MLB34163245?pdp_filters=item_id:MLB3956720093' },
-      { image: alexa, name: 'Alexa Echo Dot 4ª gen', category: 'Assistente', url: 'https://www.amazon.com.br/Echo-Dot-com-Rel%C3%B3gio-Cor-Branca/dp/B084J4WP6J' },
-      { image: hub, name: 'Hub USB-C -> USB-A', category: 'Acessório', url: 'https://pt.aliexpress.com/item/1005005445851704.html?spm=a2g0o.order_list.order_list_main.30.21efcaa40xX5Os&gatewayAdapt=glo2bra' },
+      { image: smartwatch, name: 'Samsung Galaxy Fit3', category: 'Smartband', url: 'https://www.mercadolivre.com.br/samsung-smartwatch-galaxy-fit3-grafite/p/MLB34163245' },
+      { image: alexa, name: 'Alexa Echo Dot 4ª gen', category: 'Assistente', url: 'https://www.amazon.com.br/dp/B084J4WP6J' },
+      { image: hub, name: 'Hub USB-C -> USB-A', category: 'Acessório', url: 'https://pt.aliexpress.com/item/1005005445851704.html' },
       { image: moleskine, name: 'Moleskine', category: 'Acessório', url: 'https://www.desenherabisque.com.br/' },
     ],
   },
   {
     id: 'coding-section',
-    title: 'Coding',
+    title: 'Desenvolvimento',
+    compact: true,
     items: [
       // { image: antigravity, name: 'Antigravity', category: 'IDE', url: 'https://antigravity.google/' },
       { image: vscode, name: 'VS Code', category: 'IDE', url: 'https://code.visualstudio.com/' },
@@ -86,7 +93,8 @@ export const setupSections: SetupSection[] = [
   },
   {
     id: 'web-tools-section',
-    title: 'Web Tools',
+    title: 'Programas',
+    compact: true,
     items: [
       { image: brave, name: 'Brave Browser', category: 'Navegador', url: 'https://brave.com', roundImage: true },
       { image: arc, name: 'Arc Browser for Windows', category: 'Navegador', url: 'https://arc.net', roundImage: true },
@@ -99,11 +107,12 @@ export const setupSections: SetupSection[] = [
   },
   {
     id: 'books-section',
-    title: 'Books',
+    title: 'Livros',
+    compact: true,
     items: [
-      { image: codigoLimpo, name: 'Código Limpo', category: 'Livro', url: 'https://www.amazon.com.br/gp/product/8576082675/ref=ppx_yo_dt_b_asin_title_o01_s00?ie=UTF8&psc=1' },
-      { image: arquitetura, name: 'Arquitetura Limpa', category: 'Livro', url: 'https://www.amazon.com.br/gp/product/8550804606/ref=ppx_yo_dt_b_asin_title_o01_s00?ie=UTF8&psc=1' },
-      { image: essencialismo, name: 'Essencialismo', category: 'Livro', url: 'https://www.amazon.com.br/Essencialismo-Greg-Mckeown/dp/8543102146' },
+      { image: codigoLimpo, name: 'Código Limpo', category: 'Robert C. Martin', url: 'https://www.amazon.com.br/dp/8576082675' },
+      { image: arquitetura, name: 'Arquitetura Limpa', category: 'Robert C. Martin', url: 'https://www.amazon.com.br/dp/8550804606' },
+      { image: essencialismo, name: 'Essencialismo', category: 'Greg McKeown', url: 'https://www.amazon.com.br/dp/8543102146' },
       // { image: estruturaDados, name: 'Estrutura de Dados', category: 'Livro', url: '/setup' },
       // { image: devAndroid, name: 'Aplicativos para o Android', category: 'Livro', url: '/setup' },
       // { image: lotrBox, name: 'O Senhor dos Anéis', category: 'Box de livros', url: 'https://www.amazon.com.br/dp/8595086354?ref=ppx_yo2ov_dt_b_fed_asin_title' },
@@ -112,14 +121,15 @@ export const setupSections: SetupSection[] = [
   },
   {
     id: 'newsletter-section',
-    title: 'Newsletter',
+    title: 'Newsletters',
+    compact: true,
     items: [
-      { image: pinho, name: 'Pinho', category: 'Newsletter', url: 'https://pinhoco.substack.com/about', roundImage: true },
-      { image: deschamps, name: 'Filipe Deschamps', category: 'Newsletter', url: 'https://filipedeschamps.com.br/newsletter', roundImage: true },
-      { image: codecon, name: 'Codecon', category: 'Newsletter', url: 'https://codecon.substack.com' },
-      { image: designDev, name: 'Design Dev', category: 'Newsletter', url: 'https://design.dev/', invertOn: 'light' },
-      { image: birobirobiro, name: 'Birobirobiro', category: 'Newsletter', url: 'https://birobirobiro.substack.com', roundImage: true },
-      { image: theNews, name: 'The News', category: 'Newsletter', url: 'https://thenewscc.beehiiv.com/subscribe?ref=huLORfHEBz' },
+      { image: pinho, name: 'Pinho', category: 'Mentalidade', url: 'https://pinhoco.substack.com/about', roundImage: true },
+      { image: deschamps, name: 'Filipe Deschamps', category: 'Notícias de tecnologia', url: 'https://filipedeschamps.com.br/newsletter', roundImage: true },
+      { image: codecon, name: 'Codecon', category: 'Notícias do mundo dev', url: 'https://codecon.substack.com' },
+      { image: designDev, name: 'Design Dev', category: 'Design e front-end', url: 'https://design.dev/', invertOn: 'light' },
+      { image: birobirobiro, name: 'Birobirobiro', category: 'Programação', url: 'https://birobirobiro.substack.com', roundImage: true },
+      { image: theNews, name: 'The News', category: 'Notícias gerais', url: 'https://thenewscc.beehiiv.com/subscribe?ref=huLORfHEBz' },
     ],
   },
 ]
