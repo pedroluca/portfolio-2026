@@ -23,7 +23,7 @@ export interface SocialLink {
 export const links: SocialLink[] = [
   { label: 'Instagram', user: '@pedroluca.p', url: social.instagram, icon: { type: 'brand', icon: siInstagram } },
   { label: 'Threads', user: '@pedroluca.p', url: social.threads, icon: { type: 'brand', icon: siThreads, adaptive: true } },
-  { label: 'Tractus', user: '@pedroluca', url: 'https://apptractus.com.br/', icon: { type: 'image', image: tractusLogo } },
+  { label: 'Tractus', user: '@pedroluca', url: 'https://site.apptractus.com.br/', icon: { type: 'image', image: tractusLogo } },
   { label: 'Finances', user: '@pedroluca', url: 'https://finances.pedroluca.dev.br/', icon: { type: 'image', image: financesLogo } },
   { label: 'Presenzo', user: '@pedroluca', url: 'https://presenzo.com.br/', icon: { type: 'image', image: presenzoLogo } },
   { label: 'Github', user: '@pedroluca', url: social.github, icon: { type: 'brand', icon: siGithub, adaptive: true } },
