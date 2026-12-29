@@ -10,7 +10,7 @@ interface SetupCardProps extends SetupItem {
   compact?: boolean
 }
 
-export function SetupCard({ name, category, note, url, image, roundImage, invertOn, compact }: SetupCardProps) {
+export function SetupCard({ name, category, url, image, roundImage, invertOn, compact }: SetupCardProps) {
   const imageClassName = `object-contain ${invertOn ? invertClassName[invertOn] : ''}`
   const className = `flex h-full rounded-2xl border border-zinc-200 bg-white text-black dark:border-zinc-800 dark:bg-zinc-900 dark:text-white ${compact ? 'items-center gap-4 p-3' : 'flex-col p-4'}`
 
@@ -19,6 +19,7 @@ export function SetupCard({ name, category, note, url, image, roundImage, invert
       <Image
         src={image}
         alt=''
+        width={48}
         height={48}
         placeholder='blur'
         className={`size-12 shrink-0 ${imageClassName} ${roundImage ? 'rounded-lg' : ''}`}
@@ -26,7 +27,6 @@ export function SetupCard({ name, category, note, url, image, roundImage, invert
       <div className='min-w-0'>
         <h3 className='leading-snug font-semibold'>{name}</h3>
         <p className='text-sm text-zinc-600 dark:text-zinc-400'>{category}</p>
-        {note && <p className='mt-1 text-sm'>{note}</p>}
       </div>
     </>
   ) : (
@@ -40,7 +40,6 @@ export function SetupCard({ name, category, note, url, image, roundImage, invert
       />
       <h3 className='leading-snug font-semibold lg:text-lg'>{name}</h3>
       <p className='text-sm text-zinc-600 dark:text-zinc-400'>{category}</p>
-      {note && <p className='mt-2 text-sm'>{note}</p>}
     </>
   )
 
