@@ -1,18 +1,18 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { TimelineEntry, TimelineTitle, YearBadge, type TimelineYear } from './timeline-parts'
+import { TimelineEntry, TimelineTitle, YearBadge, type TimelineProps } from './timeline-parts'
 
 // Altura da tela em que a linha azul "anda": o que passa deste ponto já conta como lido
 const HEAD_POSITION = 0.7
 
 const legend = [
-  { label: 'Profissional', dotClassName: 'bg-blue-700 dark:bg-blue-400' },
-  { label: 'Acadêmica', dotClassName: 'bg-violet-700 dark:bg-violet-400' },
-]
+  { side: 'professional', dotClassName: 'bg-blue-700 dark:bg-blue-400' },
+  { side: 'academic', dotClassName: 'bg-violet-700 dark:bg-violet-400' },
+] as const
 
 // Versão do celular: a página rola normalmente e só o preenchimento da linha acompanha o scroll
-export function VerticalTimeline({ years }: { years: TimelineYear[] }) {
+export function VerticalTimeline({ years, labels }: TimelineProps) {
   const listRef = useRef<HTMLOListElement>(null)
   const fillRef = useRef<HTMLDivElement>(null)
   const [reachedCount, setReachedCount] = useState(0)
@@ -47,13 +47,13 @@ export function VerticalTimeline({ years }: { years: TimelineYear[] }) {
 
   return (
     <div className='text-left sm:hidden'>
-      <TimelineTitle />
+      <TimelineTitle>{labels.title}</TimelineTitle>
 
       <ul className='mt-2 mb-8 flex justify-center gap-5 text-sm text-zinc-500 dark:text-zinc-400'>
-        {legend.map(({ label, dotClassName }) => (
-          <li key={label} className='flex items-center gap-2'>
+        {legend.map(({ side, dotClassName }) => (
+          <li key={side} className='flex items-center gap-2'>
             <span className={`size-2 rounded-full ${dotClassName}`} />
-            {label}
+            {labels[side]}
           </li>
         ))}
       </ul>

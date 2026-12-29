@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
-import { TimelineEntry, TimelineTitle, YearBadge, type TimelineYear } from './timeline-parts'
+import { TimelineEntry, TimelineTitle, YearBadge, type TimelineProps } from './timeline-parts'
 
 const COLUMN_WIDTH_REM = 20
 
@@ -14,7 +14,7 @@ const sideLabelClassName = 'text-sm font-semibold tracking-wide text-zinc-500 up
  *
  * Fora da variante `pinned` (ver globals.css), vira uma lista com rolagem horizontal comum.
  */
-export function HorizontalTimeline({ years }: { years: TimelineYear[] }) {
+export function HorizontalTimeline({ years, labels }: TimelineProps) {
   const sectionRef = useRef<HTMLDivElement>(null)
   const stageRef = useRef<HTMLDivElement>(null)
   const [reachedCount, setReachedCount] = useState(1)
@@ -58,9 +58,9 @@ export function HorizontalTimeline({ years }: { years: TimelineYear[] }) {
           ref={stageRef}
           className='flex flex-col justify-center gap-5 pinned:sticky pinned:top-16 pinned:h-[calc(100svh-4rem)]'
         >
-          <TimelineTitle />
+          <TimelineTitle>{labels.title}</TimelineTitle>
 
-          <span className={sideLabelClassName}>Profissional</span>
+          <span className={sideLabelClassName}>{labels.professional}</span>
 
           <div className='timeline-viewport overflow-x-auto pinned:overflow-hidden'>
             <ol
@@ -107,7 +107,7 @@ export function HorizontalTimeline({ years }: { years: TimelineYear[] }) {
             </ol>
           </div>
 
-          <span className={sideLabelClassName}>Acadêmica</span>
+          <span className={sideLabelClassName}>{labels.academic}</span>
         </div>
       </div>
     </div>

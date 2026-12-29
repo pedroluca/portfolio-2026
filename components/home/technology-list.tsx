@@ -1,6 +1,9 @@
-export function TechnologyList({ technologies }: { technologies: string[] }) {
+import { getDictionary } from '@/dictionaries'
+import type { Locale } from '@/lib/i18n'
+
+export function TechnologyList({ technologies, locale }: { technologies: string[]; locale: Locale }) {
   return (
-    <ul aria-label='Tecnologias' className='flex flex-wrap gap-2'>
+    <ul aria-label={getDictionary(locale).technologies} className='flex flex-wrap gap-2'>
       {technologies.map((technology) => (
         <li
           key={technology}

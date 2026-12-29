@@ -15,7 +15,7 @@ function subscribe(onChange: () => void) {
 
 const hasScrolledPastHalfScreen = () => window.scrollY > window.innerHeight * 0.5
 
-export function ScrollToTopButton() {
+export function ScrollToTopButton({ label }: { label: string }) {
   // No servidor o botão sai escondido; no cliente já nasce certo mesmo se a página recarregar no meio
   const isVisible = useSyncExternalStore(subscribe, hasScrolledPastHalfScreen, () => false)
 
@@ -23,7 +23,7 @@ export function ScrollToTopButton() {
     <button
       type='button'
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-      aria-label='Voltar ao topo'
+      aria-label={label}
       className={`fixed right-4 bottom-4 rounded-full bg-blue-500 p-3 text-white shadow-lg transition-[opacity,visibility,background-color] hover:bg-blue-700 ${isVisible ? 'visible opacity-100' : 'invisible opacity-0'}`}
     >
       <Icon icon={ArrowUp} />

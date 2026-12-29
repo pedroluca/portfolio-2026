@@ -5,7 +5,7 @@ import { useLayoutEffect } from 'react'
 import { Icon } from '@/components/icon'
 import { applyTheme, readStoredTheme, storeTheme } from '@/lib/theme'
 
-export function ThemeToggle() {
+export function ThemeToggle({ label }: { label: string }) {
   // Em dev, o remount do Strict Mode volta o <html> aos atributos do JSX e desfaz o que o script
   // inline aplicou. Reaplicar aqui não muda nada em produção
   useLayoutEffect(() => {
@@ -23,7 +23,7 @@ export function ThemeToggle() {
     <button
       type='button'
       onClick={toggleTheme}
-      aria-label='Alternar entre tema claro e escuro'
+      aria-label={label}
       className='flex items-center justify-center rounded-md border border-transparent p-2 hover:border-black/60 dark:hover:border-white/60'
     >
       <Icon icon={Sun} className='dark:hidden' />

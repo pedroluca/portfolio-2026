@@ -2,6 +2,7 @@ import Image from 'next/image'
 import { BrandIcon } from '@/components/brand-icon'
 import { Icon } from '@/components/icon'
 import type { LinkIcon, SocialLink } from '@/data/links'
+import { localize, type Locale } from '@/lib/i18n'
 
 function SocialIcon({ icon }: { icon: LinkIcon }) {
   const className = 'size-10 shrink-0'
@@ -16,19 +17,20 @@ function SocialIcon({ icon }: { icon: LinkIcon }) {
   }
 }
 
-export function LinkCard({ label, description, url, icon }: SocialLink) {
-  const isWebLink = url.startsWith('http')
+export function LinkCard({ label, description, url, icon, locale }: SocialLink & { locale: Locale }) {
+  const href = localize(url, locale)
+  const isWebLink = href.startsWith('http')
 
   return (
     <a
-      href={url}
+      href={href}
       {...(isWebLink && { target: '_blank', rel: 'noopener noreferrer' })}
       className='flex h-full items-center gap-4 rounded-2xl border border-zinc-200 bg-white p-4 text-black transition-colors hover:border-blue-500 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:hover:border-blue-500'
     >
       <SocialIcon icon={icon} />
       <div className='min-w-0'>
-        <h3 className='text-lg leading-snug font-semibold'>{label}</h3>
-        <p className='text-sm wrap-anywhere text-zinc-600 dark:text-zinc-400'>{description}</p>
+        <h3 className='text-lg leading-snug font-semibold'>{localize(label, locale)}</h3>
+        <p className='text-sm wrap-anywhere text-zinc-600 dark:text-zinc-400'>{localize(description, locale)}</p>
       </div>
     </a>
   )

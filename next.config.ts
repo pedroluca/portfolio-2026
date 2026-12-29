@@ -11,6 +11,8 @@ const nextConfig: NextConfig = {
     unoptimized: true,
   },
   experimental: {
+    // Cada idioma tem seu root layout, então o 404 sai de app/global-not-found.tsx
+    globalNotFound: true,
     // O barrel do lucide exporta ~1.600 ícones; assim só os usados são carregados
     optimizePackageImports: ['lucide'],
   },

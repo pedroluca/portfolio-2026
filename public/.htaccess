@@ -2,7 +2,8 @@
 
 ErrorDocument 404 /404.html
 
-# As imagens de metadata (Open Graph e apple-icon) são geradas sem extensão
-<FilesMatch "^(opengraph-image|apple-icon)$">
+# As imagens de metadata (Open Graph e apple-icon) são geradas sem extensão.
+# As das páginas em português têm um sufixo (opengraph-image-35ziq1), que o Next põe por causa da pasta app/(pt)
+<FilesMatch "^(opengraph-image(-[0-9a-z]+)?|apple-icon)$">
   ForceType image/png
 </FilesMatch>

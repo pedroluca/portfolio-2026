@@ -2,33 +2,37 @@ import type { TimelineItem } from '@/data/career'
 
 // Peças comuns às duas versões da linha do tempo: vertical (celular) e horizontal (desktop)
 
+// Item já no idioma da página, com o período formatado
+export interface TimelineEntryData extends Pick<TimelineItem, 'id' | 'side'> {
+  title: string
+  place: string
+  period: string
+}
+
 export interface TimelineYear {
   year: number
-  items: TimelineItem[]
+  items: TimelineEntryData[]
 }
 
-const MONTHS = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez']
-
-function formatPeriod({ start, end, isEvent }: TimelineItem) {
-  const startLabel = `${MONTHS[start[1]]}. ${start[0]}`
-  if (end) return `${startLabel} — ${MONTHS[end[1]]}. ${end[0]}`
-  return isEvent ? startLabel : `${startLabel} — Presente`
+export interface TimelineProps {
+  years: TimelineYear[]
+  labels: { title: string; professional: string; academic: string }
 }
 
-export function TimelineTitle() {
+export function TimelineTitle({ children }: { children: string }) {
   return (
     <h3 className='text-center text-lg font-semibold tracking-wide text-zinc-500 uppercase dark:text-zinc-400'>
-      Experiência
+      {children}
     </h3>
   )
 }
 
-export function TimelineEntry({ item }: { item: TimelineItem }) {
+export function TimelineEntry({ item }: { item: TimelineEntryData }) {
   return (
     <div>
       <h4 className='text-base leading-snug font-semibold text-black dark:text-white'>{item.title}</h4>
       <p className={`text-xs ${item.side === 'professional' ? 'text-blue-700 dark:text-blue-400' : 'text-violet-700 dark:text-violet-400'}`}>{item.place}</p>
-      <p className='mt-0.5 text-xs text-zinc-600 dark:text-zinc-400'>{formatPeriod(item)}</p>
+      <p className='mt-0.5 text-xs text-zinc-600 dark:text-zinc-400'>{item.period}</p>
     </div>
   )
 }
